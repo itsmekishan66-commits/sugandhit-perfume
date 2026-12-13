@@ -8,6 +8,8 @@ import { notFound, errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
 
+app.set('trust proxy', 1);
+
 connectCloudinary();
 
 app.use(express.json());

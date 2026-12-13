@@ -7,6 +7,10 @@ const { Pool } = pg;
 
 const pool = new Pool({ connectionString: env.DATABASE_URL, max: 10 });
 
+pool.on('error', (err) => {
+  console.error('Unexpected PostgreSQL pool error:', err.message);
+});
+
 const db = drizzle(pool, { schema });
 
 export default db;
